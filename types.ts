@@ -4,6 +4,8 @@
 
 
 
+
+
 export enum EditingMode {
   STANDARD = 'gemini-2.5-flash-image',
   PROFESSIONAL = 'gemini-3-pro-image-preview'
@@ -40,8 +42,8 @@ declare global {
   }
 
   interface Window {
-    // Re-added the readonly modifier to fix the "All declarations of 'aistudio' must have identical modifiers" error.
-    readonly aistudio: AIStudio;
+    // Removed the readonly modifier to fix the "All declarations of 'aistudio' must have identical modifiers" error.
+    aistudio: AIStudio;
   }
 }
 
