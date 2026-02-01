@@ -26,13 +26,17 @@ const App: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const streamRef = useRef<MediaStream | null>(null);
 
+  // فحص حالة مفتاح API بأمان
   useEffect(() => {
     const checkKey = async () => {
-      try {
-        const selected = await window.aistudio.hasSelectedApiKey();
-        setHasApiKey(selected);
-      } catch (e) {
-        console.error("Error checking API key", e);
+      // استخدام Optional Chaining لمنع انهيار الكود إذا لم يتم تحميل SDK بعد
+      if (typeof window !== 'undefined' && window.aistudio?.hasSelectedApiKey) {
+        try {
+          const selected = await window.aistudio.hasSelectedApiKey();
+          setHasApiKey(selected);
+        } catch (e) {
+          console.error("Error checking API key", e);
+        }
       }
     };
     checkKey();
@@ -148,18 +152,22 @@ const App: React.FC = () => {
   };
 
   const handleManageKey = async () => {
-    try {
-      await window.aistudio.openSelectKey();
-      setHasApiKey(true);
-      setShowSettingsModal(false);
-    } catch (err) {
-      console.error("API Key selection error:", err);
+    if (window.aistudio?.openSelectKey) {
+      try {
+        await window.aistudio.openSelectKey();
+        setHasApiKey(true);
+        setShowSettingsModal(false);
+      } catch (err) {
+        console.error("API Key selection error:", err);
+      }
+    } else {
+      alert("خدمة اختيار المفتاح غير متاحة حالياً. يرجى التأكد من اتصالك بالإنترنت.");
     }
   };
 
   const checkAndRun = async () => {
     if (mode === EditingMode.PROFESSIONAL) {
-      const hasKey = await window.aistudio.hasSelectedApiKey();
+      const hasKey = window.aistudio?.hasSelectedApiKey ? await window.aistudio.hasSelectedApiKey() : false;
       if (!hasKey) {
         setShowSettingsModal(true);
         return;
@@ -184,7 +192,7 @@ const App: React.FC = () => {
         setShowSettingsModal(true);
         setImageState(prev => ({ ...prev, isProcessing: false, error: "يتطلب الوضع الاحترافي مفتاح API مدفوع." }));
       } else {
-        setImageState(prev => ({ ...prev, error: "حدث خطأ أثناء المعالجة. يرجى المحاولة مرة أخرى.", isProcessing: false }));
+        setImageState(prev => ({ ...prev, error: "حدث خطأ أثناء المعالجة. يرجى التحقق من مفتاح API أو المحاولة لاحقاً.", isProcessing: false }));
         console.error(err);
       }
     }
@@ -234,7 +242,6 @@ const App: React.FC = () => {
       likes: 0
     };
 
-    // Use functional update to avoid closures issues and potential crashes
     setGallery(prev => [newItem, ...prev]);
     setShowUploadModal(false);
     setUserName('');
