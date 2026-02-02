@@ -1,0 +1,62 @@
+# This workflow uses actions that are not certified by GitHub.
+# They are provided by a third-party and are governed by
+# separate terms of service, privacy policy, and support
+# documentation.
+
+# This workflow will install Deno then run `deno lint` and `deno test`.
+# For more information see: https://github.com/denoland/setup-deno
+
+name: Deno
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Setup repo
+        uses: actions/checkout@v4
+
+      - name: Setup Deno
+        # uses: denoland/setup-deno@v1
+        uses: denoland/setup-deno@61fe2df320078202e33d7d5ad347e7dcfa0e8f31  # v1.1.2
+        with:
+          deno-version: v1.x
+
+      # Uncomment this step to verify the use of 'deno fmt' on each commit.
+      # - name: Verify formatting
+      #   run: deno fmt --check
+
+      - name: Run linter
+        run: deno lint
+
+      - name: Run tests
+        run: deno test -A
+            - الاسم: مخبأ
+  يستخدم: actions/cache@v5.0.3
+  مع:
+    # قائمة بالملفات والمجلدات وأنماط الأحرف البديلة للتخزين المؤقت والاستعادة
+    طريق:
+    # مفتاح صريح لاستعادة وحفظ ذاكرة التخزين المؤقت
+    مفتاح:
+    # سلسلة نصية متعددة الأسطر مرتبة تسرد المفاتيح المطابقة للبادئة، والتي تُستخدم لاستعادة ذاكرة التخزين المؤقت القديمة في حال عدم وجود تطابق مع المفتاح. لاحظ أن `cache-hit` تُرجع القيمة false في هذه الحالة.
+    استعادة المفاتيح: # اختياري
+    # حجم الجزء المستخدم لتقسيم الملفات الكبيرة أثناء التحميل، بالبايت
+    حجم جزء التحميل: # اختياري
+    # قيمة منطقية اختيارية، عند تفعيلها، تسمح لمشغلي ويندوز بحفظ أو استعادة ذاكرة التخزين المؤقت التي يمكن استعادتها أو حفظها على التوالي على منصات أخرى
+    تفعيل الأرشيف عبر أنظمة التشغيل: # اختياري، القيمة الافتراضية هي خطأ
+    # فشل سير العمل إذا لم يتم العثور على إدخال ذاكرة التخزين المؤقت
+    fail-on-cache-miss: # اختياري، القيمة الافتراضية هي خطأ
+    # التحقق من وجود مدخل ذاكرة تخزين مؤقتة للمدخلات المحددة (المفتاح، مفاتيح الاستعادة) دون تنزيل ذاكرة التخزين المؤقت
+    البحث فقط: # اختياري، القيمة الافتراضية هي خطأ
+    # قم بتشغيل خطوة ما بعد المعالجة لحفظ ذاكرة التخزين المؤقت حتى في حالة فشل خطوة أخرى سابقة
+    حفظ-دائماً: # اختياري، القيمة الافتراضية هي خطأ
+          
