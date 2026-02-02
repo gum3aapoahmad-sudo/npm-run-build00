@@ -1,3 +1,4 @@
+
 import { GoogleGenAI } from "@google/genai";
 import { EditingMode } from "../types";
 
@@ -6,7 +7,7 @@ export const processImage = async (
   prompt: string,
   mode: EditingMode = EditingMode.STANDARD
 ): Promise<string> => {
-  // الحصول على المفتاح من المتغيرات البيئية (الاسم المطلوب من SDK هو process.env.API_KEY)
+  // Always obtain the API key from process.env.API_KEY as per guidelines.
   const apiKey = process.env.API_KEY;
 
   if (!apiKey || apiKey === 'undefined' || apiKey === 'null') {
@@ -14,16 +15,20 @@ export const processImage = async (
     throw new Error("AUTH_REQUIRED");
   }
 
-  const ai = new GoogleGenAI({ apiKey });
+  // Initialize the GenAI client with the API key from the environment.
+  const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
 
   try {
-    // استخراج بيانات الـ base64 الصافية وتحديد نوع الـ MIME ديناميكياً
+    // Extract base64 data and identify MIME type.
     const mimeMatch = base64Image.match(/^data:([^;]+);base64,/);
     const mimeType = mimeMatch ? mimeMatch[1] : 'image/png';
     const cleanBase64 = base64Image.replace(/^data:image\/[a-z]+;base64,/, "");
 
+    // Using gemini-3-pro-image-preview for high-end tasks if requested
+    const modelToUse = mode === EditingMode.PROFESSIONAL ? 'gemini-3-pro-image-preview' : 'gemini-2.5-flash-image';
+
     const response = await ai.models.generateContent({
-      model: mode,
+      model: modelToUse,
       contents: {
         parts: [
           {
@@ -40,7 +45,7 @@ export const processImage = async (
       config: {
         imageConfig: {
           aspectRatio: "3:4",
-          ...(mode === EditingMode.PROFESSIONAL ? { imageSize: "4K" } : {})
+          ...(mode === EditingMode.PROFESSIONAL ? { imageSize: "4K" } : { imageSize: "1K" })
         }
       }
     });
@@ -49,6 +54,7 @@ export const processImage = async (
     if (!candidate) throw new Error("لم يتم استلام رد من نموذج الذكاء الاصطناعي.");
 
     for (const part of candidate.content.parts) {
+      // Return the generated image data in base64 format.
       if (part.inlineData) {
         return `data:image/png;base64,${part.inlineData.data}`;
       }
@@ -58,12 +64,12 @@ export const processImage = async (
   } catch (error: any) {
     console.error("Gemini Service Error Details:", error);
     
-    // معالجة الخطأ 500 أو أخطاء الشبكة الشائعة في Vercel
     if (error.message?.includes("xhr error") || error.message?.includes("ProxyUnaryCall")) {
       throw new Error("حدث خطأ في الاتصال بخوادم Google (500). يرجى التأكد من صلاحية مفتاح API وسلامة الاتصال.");
     }
     
-    if (error.message?.includes("Requested entity was not found") || error.status === 404) {
+    // Trigger re-selection of API key if authentication fails or entity is not found.
+    if (error.message?.includes("Requested entity was not found") || error.status === 404 || error.message?.includes("API_KEY")) {
       throw new Error("AUTH_REQUIRED");
     }
     

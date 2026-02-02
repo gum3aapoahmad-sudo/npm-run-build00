@@ -1,4 +1,4 @@
-import React, { Component, ErrorInfo, ReactNode } from 'react';
+import React, { ErrorInfo, ReactNode } from 'react';
 
 interface Props {
   children: ReactNode;
@@ -10,7 +10,8 @@ interface State {
   errorInfo: ErrorInfo | null;
 }
 
-class ErrorBoundary extends Component<Props, State> {
+// Fix: Explicitly extending React.Component to ensure 'setState' and 'props' are correctly identified by the compiler.
+class ErrorBoundary extends React.Component<Props, State> {
   public state: State = {
     hasError: false,
     error: null,
@@ -23,6 +24,7 @@ class ErrorBoundary extends Component<Props, State> {
 
   public componentDidCatch(error: Error, errorInfo: ErrorInfo) {
     console.error('Uncaught error:', error, errorInfo);
+    // Fix: Property 'setState' is now available via React.Component inheritance.
     this.setState({ error, errorInfo });
   }
 
@@ -36,7 +38,8 @@ class ErrorBoundary extends Component<Props, State> {
             </div>
             <h1 className="text-2xl font-bold text-white mb-4 luxury-font">توقف النظام مؤقتاً</h1>
             <p className="text-slate-400 text-sm mb-6 leading-relaxed">
-              واجه تطبيق "آمنة" خطأً أثناء التشغيل. قد يكون السبب مشكلة في الاتصال أو إعدادات المفتاح.
+              {/* Updated branding name to Nano Banana */}
+              واجه تطبيق "نانو بنانو" خطأً أثناء التشغيل. قد يكون السبب مشكلة في الاتصال أو إعدادات المفتاح.
             </p>
             
             <div className="bg-black/40 border border-slate-800 p-4 rounded-xl mb-6 text-right overflow-auto max-h-48">
@@ -61,12 +64,14 @@ class ErrorBoundary extends Component<Props, State> {
               </button>
             </div>
             
-            <p className="mt-8 text-[9px] text-slate-600 uppercase tracking-widest font-bold">Amna AI Security System</p>
+            {/* Updated branding footer to Nano Banana */}
+            <p className="mt-8 text-[9px] text-slate-600 uppercase tracking-widest font-bold">Nano Banana AI Security System</p>
           </div>
         </div>
       );
     }
 
+    // Fix: Property 'props' is now available via React.Component inheritance.
     return this.props.children;
   }
 }

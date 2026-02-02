@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>آمنة | Amna Company</title>
+    <title>نانو بنانو | Nano Banana AI - Elite Edition</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://alistudio.ai/sdk/v1/studio.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,46 +13,53 @@
     <style>
         body {
             font-family: 'Alexandria', sans-serif;
-            background-color: #0f172a;
+            background-color: #010409;
             color: #f8fafc;
+            overflow-x: hidden;
         }
         .luxury-font {
             font-family: 'Playfair Display', serif;
         }
         .gold-gradient {
-            background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+            background: linear-gradient(135deg, #fcd34d 0%, #fbbf24 50%, #d97706 100%);
         }
         .glass-panel {
-            background: rgba(30, 41, 59, 0.7);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(1, 4, 9, 0.8);
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.03);
         }
 
-        /* أنيميشن مخصص للحدود عند التركيز */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(251, 191, 36, 0.1);
+            border-radius: 20px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: rgba(251, 191, 36, 0.3);
+        }
+
         @keyframes border-glow {
             0% { border-color: rgba(251, 191, 36, 0.3); box-shadow: 0 0 0 rgba(251, 191, 36, 0); }
-            50% { border-color: #fbbf24; box-shadow: 0 0 15px rgba(251, 191, 36, 0.4); }
+            50% { border-color: #fbbf24; box-shadow: 0 0 20px rgba(251, 191, 36, 0.1); }
             100% { border-color: rgba(251, 191, 36, 0.3); box-shadow: 0 0 0 rgba(251, 191, 36, 0); }
         }
 
-        #uploadForm input[type='text'] {
-            transition: all 0.3s ease;
+        .animate-spin-slow {
+            animation: spin 15s linear infinite;
+        }
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
         }
 
-        #uploadForm input[type='text']:focus {
-            animation: border-glow 1.5s infinite ease-in-out;
-            outline: none;
-            border-color: #fbbf24;
-        }
-
-        /* تنسيق معاينة الصورة المختارة */
-        .image-preview-container {
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            transform: scale(0.98);
-        }
-        .image-preview-container:hover {
-            transform: scale(1);
-            border-color: rgba(251, 191, 36, 0.5);
+        ::selection {
+            background-color: rgba(251, 191, 36, 0.4);
+            color: white;
         }
     </style>
 <script type="importmap">
